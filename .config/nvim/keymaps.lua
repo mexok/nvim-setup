@@ -109,7 +109,7 @@ set("n", "<leader>tf", "<cmd>lua require('dap.ui.widgets').sidebar(require('dap.
 set("n", "<leader>tt", "<cmd>lua require('dap.ui.widgets').sidebar(require('dap.ui.widgets').threads).open()<cr>", { silent = true, desc = "open debug threads"})
 set("n", "<leader>ts", "<cmd>lua require('dap.ui.widgets').sidebar(require('dap.ui.widgets').scopes).open()<cr>", { silent = true, desc = "open debug scopes"})
 set("n", "<leader>tp", "<cmd>PackerUpdate<cr>", { noremap = true, desc = "update plugins"})
-set("n", "<leader>to", "<cmd>SymbolsOutline<cr>")
+set("n", "<leader>to", "<cmd>Outline<cr>")
 set({"n", "x"}, "<leader>k", "<cmd>ToggleTerm<cr>")
 set("n", "<leader>K", "<cmd>ToggleTermSendCurrentLine<cr>")
 set("x", "<leader>K", "<cmd>ToggleTermSendVisualSelection<cr>")
@@ -135,11 +135,13 @@ vim.diagnostic.config({
 })
 
 -- java specific
+set('n', '<leader>ja', vim.lsp.buf.code_action, { noremap=true, silent=true, desc="code action" })
 set('n', '<leader>jf', '<cmd>lua require"jdtls".test_class()<cr>', { noremap=true })
 set('n', '<leader>js', '<cmd>lua require"jdtls".test_nearest_method()<cr>', { noremap=true })
 set('n', '<leader>jc', 'gg/class <cr>:let @/ = \'\'<cr>_', { noremap=true })
 set('n', '<leader>ji', 'gg/interface <cr>:let @/ = \'\'<cr>_', { noremap=true })
 set('n', '<leader>jw', '<cmd>JdtWipeDataAndRestart<cr>', { noremap=true })
+set('n', '<leader>jo', function() require('jdtls').organize_imports() end, { noremap=true })
 -- <leader>jt for initialization
 
 -- git gutter

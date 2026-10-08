@@ -37,7 +37,10 @@ local config = {
         settings = {
             java = {
                 autobuild = {
-                    enabled = false
+                    enabled = true
+                },
+                completion = {
+                    maxResults = 0
                 },
             },
         },

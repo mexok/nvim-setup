@@ -81,30 +81,22 @@ eval $(thefuck --alias y)
 
 alias s="bkt save"
 
+l() {
+    BKT_LINK_PATH=`bkt get $@` && cd "$BKT_LINK_PATH"
+}
+
+autoload -Uz add-zsh-hook
+
 set_tabname() {
-    if [[ $1 == $HOME ]]; then
+    if [[ $PWD == $HOME ]]; then
         wezterm cli set-tab-title "~"
     else
-        wezterm cli set-tab-title "$(basename $1)"
+        wezterm cli set-tab-title "${PWD:t}"
     fi
 }
 
-l() {
-    BKT_LINK_PATH=`bkt get $@` && cd "$BKT_LINK_PATH"
-    set_tabname $BKT_LINK_PATH
-}
-
-cd() {
-    builtin cd "$@"
-    set_tabname $(pwd)
-}
-
-..() {
-    builtin cd ..
-    set_tabname $(pwd)
-}
-
-set_tabname $(pwd)
+add-zsh-hook chpwd set_tabname
+set_tabname
 
 alias mvnci="mvn clean install"
 alias mvncis="mvn clean install -DskipTests"

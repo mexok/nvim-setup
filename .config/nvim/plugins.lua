@@ -48,7 +48,7 @@ require("lazy").setup {
     },
     'nvim-treesitter/nvim-treesitter-textobjects',
     'windwp/nvim-ts-autotag',
-    'simrat39/symbols-outline.nvim',
+    { 'hedyhli/outline.nvim', cmd = { 'Outline', 'OutlineOpen' }, opts = {} },
     'elubow/cql-vim',
 
     -- snippet support

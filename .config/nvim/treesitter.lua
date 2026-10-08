@@ -73,4 +73,3 @@ require'nvim-treesitter.configs'.setup {
     }
 }
 
-require("symbols-outline").setup()
