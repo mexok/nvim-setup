@@ -34,6 +34,22 @@ config.keys = {
     },
   },
   {
+    key = 'phys:Space',
+    mods = 'CTRL|SHIFT',
+    action = act.QuickSelectArgs {
+      label = 'copy word',
+      patterns = { '[\\w\\d_\\-\\.:]+' },
+    },
+  },
+  {
+    key = 'phys:Space',
+    mods = 'CTRL|SHIFT|ALT',
+    action = act.QuickSelectArgs {
+      label = 'copy all',
+      patterns = { '[^\\s]+' },
+    },
+  },
+  {
     key = 'x',
     mods = 'CTRL|SHIFT',
     action = wezterm.action_callback(function(window, pane)
@@ -55,12 +71,12 @@ config.keys = {
   {
     key = 'PageUp',
     mods = 'NONE',
-    action = act.ScrollByPage(-1)
+    action = act.ScrollByPage(-0.3)
   },
   {
     key = 'PageDown',
     mods = 'NONE',
-    action = act.ScrollByPage(1)
+    action = act.ScrollByPage(0.3)
   },
   {
     key = 'PageUp',
