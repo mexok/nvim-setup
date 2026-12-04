@@ -212,12 +212,30 @@ dap.configurations.go = {
     }
 }
 
+-- java-debug can only evaluate expressions against a concrete eclipse project:
+-- variable toString() (so a UUID shows its value instead of mostSigBits /
+-- leastSigBits), conditional breakpoints and the repl all go through it. When
+-- `projectName` is absent it guesses from the class in the current buffer, and
+-- in a multi-module build that fails with "Multiple projects are valid for
+-- evaluation" -> no toString, raw object view.
+-- For maven, the eclipse project name is the module's own artifactId.
+local function maven_project_name()
+    local buf = vim.api.nvim_buf_get_name(0)
+    if buf == '' then return nil end
+    local pom = vim.fs.find('pom.xml', { path = vim.fs.dirname(buf), upward = true })[1]
+    if not pom then return nil end
+    local xml = table.concat(vim.fn.readfile(pom), '\n')
+    -- the module's own artifactId is the first one outside the <parent> block
+    return xml:gsub('<parent>.-</parent>', '', 1):match('<artifactId>%s*(.-)%s*</artifactId>')
+end
+
 dap.configurations.java = {
     {
         type = 'java';
         request = 'attach';
         name = "Debug Attach - Port 38081";
         hostName = "127.0.0.1";
+        projectName = maven_project_name;
         port = 38081;
     },
     {
@@ -225,6 +243,7 @@ dap.configurations.java = {
         request = 'attach';
         name = "Debug Attach - Port 48081";
         hostName = "127.0.0.1";
+        projectName = maven_project_name;
         port = 48081;
     },
     {
@@ -232,6 +251,7 @@ dap.configurations.java = {
         request = 'attach';
         name = "Debug Attach - Port 8084";
         hostName = "127.0.0.1";
+        projectName = maven_project_name;
         port = 8084;
     },
     {
@@ -239,6 +259,7 @@ dap.configurations.java = {
         request = 'attach';
         name = "Debug Attach - Port 28081";
         hostName = "127.0.0.1";
+        projectName = maven_project_name;
         port = 28081;
     },
     {
@@ -246,6 +267,7 @@ dap.configurations.java = {
         request = 'attach';
         name = "Debug Attach - Port via UI";
         hostName = "127.0.0.1";
+        projectName = maven_project_name;
         port = function ()
             return tonumber(vim.fn.input("Port: "))
         end;
